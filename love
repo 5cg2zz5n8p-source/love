@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>❤️ Для тебя ❤️</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:linear-gradient(135deg,#ff9ecf,#ffd6e8);
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.box{
+    text-align:center;
+    background:white;
+    padding:40px;
+    border-radius:20px;
+    box-shadow:0 0 20px rgba(0,0,0,.2);
+}
+
+h1{
+    color:#ff4081;
+}
+
+button{
+    padding:15px 35px;
+    font-size:20px;
+    border:none;
+    border-radius:12px;
+    cursor:pointer;
+    margin:10px;
+    transition:.3s;
+}
+
+#yes{
+    background:#ff4d88;
+    color:white;
+}
+
+#yes:hover{
+    transform:scale(1.1);
+}
+
+#no{
+    background:#888;
+    color:white;
+    position:relative;
+}
+
+.heart{
+    position:absolute;
+    color:red;
+    font-size:30px;
+    animation:fly 4s linear infinite;
+}
+
+@keyframes fly{
+0%{
+transform:translateY(0);
+opacity:1;
+}
+100%{
+transform:translateY(-100vh);
+opacity:0;
+}
+}
+</style>
+
+</head>
+<body>
+
+<div class="box" id="box">
+<h1>❤️ Ты любишь меня? ❤️</h1>
+
+<button id="yes">Да 💖</button>
+<button id="no">Нет 🙈</button>
+
+</div>
+
+<script>
+
+const no=document.getElementById("no");
+
+no.addEventListener("mouseover",()=>{
+
+no.style.position="absolute";
+no.style.left=Math.random()*(window.innerWidth-120)+"px";
+no.style.top=Math.random()*(window.innerHeight-60)+"px";
+
+});
+
+document.getElementById("yes").onclick=function(){
+
+document.body.innerHTML=`
+<div style="text-align:center;color:white;">
+<h1 style="font-size:60px;">🥰 Правильный ответ!</h1>
+<h2 style="font-size:45px;">❤️ Я тебя люблю! ❤️</h2>
+<p style="font-size:28px;">Спасибо, что ты есть. 💖</p>
+</div>
+`;
+
+document.body.style.background="linear-gradient(135deg,#ff4d88,#ffb6d9)";
+
+for(let i=0;i<80;i++){
+
+let heart=document.createElement("div");
+
+heart.className="heart";
+
+heart.innerHTML="❤️";
+
+heart.style.left=Math.random()*100+"vw";
+
+heart.style.top=Math.random()*100+"vh";
+
+heart.style.animationDuration=(2+Math.random()*3)+"s";
+
+heart.style.fontSize=(20+Math.random()*40)+"px";
+
+document.body.appendChild(heart);
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
